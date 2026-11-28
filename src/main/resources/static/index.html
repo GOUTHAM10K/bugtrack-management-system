@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BugTrack | Bug Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">Bug<span>Track</span></div>
+        <p class="subtitle">Defect Management System</p>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#issues">All Issues</a>
+            <button id="navReport">+ Report Bug</button>
+        </nav>
+
+        <div class="sidebar-footer">
+            Java Full-Stack Project
+            <small>Version 1.0</small>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>Bug Management Dashboard</h1>
+                <p>Track, manage and resolve software defects.</p>
+            </div>
+            <button class="primary" id="reportBtn">+ Report Bug</button>
+        </header>
+
+        <section class="stats" id="dashboard">
+
+            <div class="stat total">
+                <span>Total Bugs</span>
+                <h2 id="total">0</h2>
+            </div>
+
+            <div class="stat open">
+                <span>Open</span>
+                <h2 id="open">0</h2>
+            </div>
+
+            <div class="stat progress">
+                <span>In Progress</span>
+                <h2 id="inProgress">0</h2>
+            </div>
+
+            <div class="stat fixed">
+                <span>Fixed</span>
+                <h2 id="fixed">0</h2>
+            </div>
+
+            <div class="stat closed">
+                <span>Closed</span>
+                <h2 id="closed">0</h2>
+            </div>
+
+        </section>
+
+        <div id="message" role="status" aria-live="polite" hidden></div>
+
+        <section class="panel" id="issues">
+
+            <div class="panel-header">
+                <div>
+                    <h2>All Issues</h2>
+                    <p>Manage reported software defects</p>
+                </div>
+                <button class="secondary" id="refreshBtn">Refresh</button>
+            </div>
+
+            <div class="filters">
+
+                <input type="search" id="search" placeholder="Search bug title..." aria-label="Search bug title">
+
+                <select id="statusFilter" aria-label="Filter by status">
+                    <option value="">All Statuses</option>
+                    <option value="OPEN">Open</option>
+                    <option value="IN_PROGRESS">In Progress</option>
+                    <option value="FIXED">Fixed</option>
+                    <option value="CLOSED">Closed</option>
+                </select>
+
+                <select id="priorityFilter" aria-label="Filter by priority">
+                    <option value="">All Priorities</option>
+                    <option value="LOW">Low</option>
+                    <option value="MEDIUM">Medium</option>
+                    <option value="HIGH">High</option>
+                </select>
+
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Issue</th>
+                            <th>Reported By</th>
+                            <th>Assigned To</th>
+                            <th>Severity</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bugTable"></tbody>
+                </table>
+            </div>
+
+            <p id="resultCount" class="result-count"></p>
+
+        </section>
+
+        <footer class="footer">
+            BugTrack &bull; Software Bug Tracking and Management System
+        </footer>
+
+    </main>
+
+    <dialog id="bugModal">
+
+        <div class="modal-header">
+            <h2 id="modalTitle">Report New Bug</h2>
+            <button type="button" id="closeModal" class="close" aria-label="Close">&times;</button>
+        </div>
+
+        <form id="bugForm">
+
+            <input type="hidden" id="bugId">
+
+            <label for="title">Bug Title</label>
+            <input id="title" maxlength="150" placeholder="Enter issue title" required>
+
+            <label for="description">Description</label>
+            <textarea id="description" rows="4" maxlength="2000" placeholder="Describe the issue..."
+                required></textarea>
+
+            <div class="form-grid">
+
+                <div>
+                    <label for="reportedBy">Reported By</label>
+                    <input id="reportedBy" maxlength="255" required>
+                </div>
+
+                <div>
+                    <label for="assignedTo">Assigned To</label>
+                    <input id="assignedTo" maxlength="255" placeholder="Developer name">
+                </div>
+
+                <div>
+                    <label for="severity">Severity</label>
+                    <select id="severity">
+                        <option value="LOW">Low</option>
+                        <option value="MEDIUM" selected>Medium</option>
+                        <option value="HIGH">High</option>
+                        <option value="CRITICAL">Critical</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="priority">Priority</label>
+                    <select id="priority">
+                        <option value="LOW">Low</option>
+                        <option value="MEDIUM" selected>Medium</option>
+                        <option value="HIGH">High</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <label for="status">Status</label>
+            <select id="status">
+                <option value="OPEN">Open</option>
+                <option value="IN_PROGRESS">In Progress</option>
+                <option value="FIXED">Fixed</option>
+                <option value="CLOSED">Closed</option>
+            </select>
+
+            <p id="formError" class="form-error" role="alert"></p>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary" id="cancelBtn">Cancel</button>
+                <button type="submit" class="primary" id="saveBtn">Save Bug</button>
+            </div>
+
+        </form>
+
+    </dialog>
+
+</body>
+
+</html>
